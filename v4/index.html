@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REVIEW QUEST U1–U5 — Version 4 · Lớp 10</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(135deg,#e0f2fe,#fef9c3);color:#1e293b;min-height:100vh;padding:14px}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);text-align:center;color:#0369a1;margin:8px 0 2px}
+.sub{text-align:center;color:#475569;font-size:1.05rem;margin-bottom:14px}
+.card{background:#fff;border-radius:18px;box-shadow:0 6px 18px rgba(2,132,199,.13);padding:20px;margin-bottom:16px;border:2px solid #e0f2fe}
+.screen{display:none}.screen.on{display:block}
+.btn{display:inline-block;background:#0284c7;color:#fff;border:none;border-radius:12px;padding:12px 22px;font-size:1.08rem;font-weight:700;cursor:pointer;margin:4px}
+.btn:hover{background:#0369a1}.btn.green{background:#16a34a}.btn.green:hover{background:#15803d}
+.btn.grey{background:#64748b}.btn.purple{background:#7c3aed}.btn.orange{background:#ea580c}
+.btn:disabled{background:#cbd5e1;cursor:not-allowed}
+input[type=text]{width:100%;padding:12px;font-size:1.1rem;border:2px solid #bae6fd;border-radius:12px;margin:6px 0}
+select.speed{padding:8px;border:2px solid #bae6fd;border-radius:10px;font-size:1rem;margin-left:8px}
+audio{width:100%;margin:8px 0}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.mitem{background:#fff;border-radius:18px;box-shadow:0 6px 18px rgba(2,132,199,.13);padding:20px;text-align:center;border:2px solid #e0f2fe;cursor:pointer}
+.mitem:hover{border-color:#38bdf8}
+.mitem .ic{font-size:2.4rem}.mitem .t{font-weight:800;font-size:1.2rem;margin:6px 0}.mitem .s{color:#16a34a;font-weight:700}
+.q{margin-bottom:18px;padding-bottom:14px;border-bottom:1px dashed #e2e8f0}
+.q .stem{font-size:1.18rem;font-weight:600;margin-bottom:10px;line-height:1.45}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{display:block;background:#f0f9ff;border:2px solid #bae6fd;border-radius:12px;padding:11px 14px;font-size:1.08rem;cursor:pointer;text-align:left;width:100%}
+.opt.sel{border-color:#0284c7;background:#e0f2fe;font-weight:700}
+.opt.right{border-color:#16a34a;background:#dcfce7}
+.opt.wrong{border-color:#dc2626;background:#fee2e2}
+.fb{margin-top:8px;font-size:1.02rem;display:none}.fb.show{display:block}
+.fb .ex{color:#475569;font-style:italic}
+.passage{background:#fffbeb;border:2px solid #fde68a;border-radius:14px;padding:16px;font-size:1.12rem;line-height:1.6;white-space:pre-line;margin-bottom:16px}
+.fc{text-align:center}
+.fc .word{font-size:2rem;font-weight:800;color:#0369a1}
+.fc .ipa{font-size:1.2rem;color:#7c3aed}
+.fc .img{font-size:4rem}
+.pill{display:inline-block;background:#fef3c7;border-radius:999px;padding:4px 14px;font-weight:700;margin:4px 4px 4px 0}
+.hidden{display:none}
+.mic-on{background:#dc2626!important;animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.6}}
+.score-line{font-size:1.1rem;font-weight:700;color:#0369a1}
+table{width:100%;border-collapse:collapse;font-size:1.1rem}
+td,th{border-bottom:1px solid #e2e8f0;padding:9px;text-align:left}
+.total{font-size:1.5rem;font-weight:800;color:#16a34a;text-align:center;margin:12px 0}
+footer{text-align:center;color:#64748b;font-size:.92rem;padding:14px 6px 4px}
+textarea{width:100%;padding:10px;border:2px solid #bae6fd;border-radius:12px;font-size:1.05rem}
+.transcript-box{background:#f1f5f9;border-radius:12px;padding:14px;line-height:1.6;white-space:pre-line}
+.formrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.formrow label{font-weight:700;min-width:210px;font-size:1.08rem}
+.formrow input{flex:1;min-width:200px;margin:0}
+.useful{background:#f0fdf4;border:2px solid #bbf7d0;border-radius:14px;padding:14px;margin:10px 0;line-height:1.6}
+.picimg{width:100%;border-radius:14px;border:2px solid #e0f2fe}
+.said{background:#eef2ff;border-radius:10px;padding:10px;margin-top:8px;font-style:italic}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🏆 REVIEW QUEST — UNITS 1–5</h1>
+<p class="sub">Version 4 · Global Success 10 · Lớp 10 dạy thêm — Vocabulary · Grammar · Reading · Listening · Writing · Speaking</p>
+
+<div class="screen on" id="scr-home">
+  <div class="card" style="text-align:center">
+    <p style="font-size:1.15rem;margin-bottom:8px">Enter your full name to start:</p>
+    <input type="text" id="stuName" placeholder="e.g. Nguyen Van An" style="max-width:420px;text-align:center">
+    <br><button class="btn green" onclick="startGame()">▶ START</button>
+    <hr style="margin:18px 0;border:none;border-top:1px dashed #cbd5e1">
+    <p style="font-size:1.05rem">Have a recovery code? Paste it here:</p>
+    <input type="text" id="restoreCode" placeholder="ON15D-...." style="max-width:420px;text-align:center">
+    <br><button class="btn grey" onclick="restore()">Restore my progress</button>
+  </div>
+</div>
+
+<div class="screen" id="scr-menu">
+  <div class="card" style="text-align:center"><span class="score-line" id="menuInfo"></span></div>
+  <div class="menu">
+    <div class="mitem" onclick="go('scr-flash')"><div class="ic">🃏</div><div class="t">Flashcards</div><div>12 words · Units 1–5</div></div>
+    <div class="mitem" onclick="go('scr-vocab')"><div class="ic">📚</div><div class="t">Vocabulary</div><div>10 questions</div><div class="s" id="m-vocab"></div></div>
+    <div class="mitem" onclick="go('scr-grammar')"><div class="ic">🧩</div><div class="t">Grammar</div><div>10 questions</div><div class="s" id="m-grammar"></div></div>
+    <div class="mitem" onclick="go('scr-reading')"><div class="ic">📖</div><div class="t">Reading</div><div>1 passage · 6 questions</div><div class="s" id="m-reading"></div></div>
+    <div class="mitem" onclick="go('scr-listening')"><div class="ic">🎧</div><div class="t">Listening</div><div>2 recordings · Form + True/False</div><div class="s" id="m-listening"></div></div>
+    <div class="mitem" onclick="go('scr-writing')"><div class="ic">✍️</div><div class="t">Writing</div><div>5 transformations</div><div class="s" id="m-writing"></div></div>
+    <div class="mitem" onclick="go('scr-speaking')"><div class="ic">🎤</div><div class="t">Speaking</div><div>Shadowing + Picture description</div><div class="s" id="m-speaking"></div></div>
+    <div class="mitem" onclick="go('scr-report')"><div class="ic">📋</div><div class="t">Report Card</div><div>See your total score</div></div>
+  </div>
+  <p style="text-align:center;color:#64748b">🎤 For Speaking, please use <b>Google Chrome</b> and allow the microphone.</p>
+</div>
+
+<div class="screen" id="scr-flash">
+  <div class="card fc">
+    <div id="fcBox"></div>
+    <div>
+      <button class="btn grey" onclick="fcMove(-1)">◀ Previous</button>
+      <button class="btn purple" onclick="fcFlip()">🔄 Flip</button>
+      <button class="btn" onclick="speakText(DATA.flashcards[fcI].word)">🔊 Listen</button>
+      <button class="btn grey" onclick="fcMove(1)">Next ▶</button>
+    </div>
+    <p id="fcCount" style="margin-top:8px;color:#64748b"></p>
+  </div>
+  <button class="btn grey" onclick="go('scr-menu')">⬅ Back to menu</button>
+</div>
+
+<div class="screen" id="scr-vocab"><div class="card"><h2>📚 Vocabulary — choose the correct answer, then press Check for each question.</h2><div id="vocabBox"></div></div><button class="btn grey" onclick="go('scr-menu')">⬅ Back to menu</button></div>
+
+<div class="screen" id="scr-grammar"><div class="card"><h2>🧩 Grammar — choose the correct answer, then press Check for each question.</h2><div id="grammarBox"></div></div><button class="btn grey" onclick="go('scr-menu')">⬅ Back to menu</button></div>
+
+<div class="screen" id="scr-reading"><div class="card"><h2 id="readTitle">📖 Reading</h2><div class="passage" id="readPassage"></div><div id="readingBox"></div></div><button class="btn grey" onclick="go('scr-menu')">⬅ Back to menu</button></div>
+
+<div class="screen" id="scr-listening">
+  <div class="card"><h2 id="lis1Title">🎧 Listening — Part 1: Form completion</h2>
+    <p style="margin:6px 0">Listen to the recording and complete the form. Type the missing information, then press Check for each line.</p>
+    <audio id="aud1" controls preload="metadata"></audio>
+    <div>Speed:<select class="speed" onchange="setRate('aud1',this.value)"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></div>
+    <h3 id="formTitle" style="margin:12px 0 8px"></h3>
+    <div id="lformBox"></div>
+    <button class="btn grey" onclick="toggleLisTranscript(1)" id="btnTr1" disabled>📜 Show transcript (finish all lines first)</button>
+    <div class="transcript-box hidden" id="lisTr1" style="margin-top:10px"></div>
+  </div>
+  <div class="card"><h2 id="lis2Title">🎧 Listening — Part 2: True or False?</h2>
+    <p style="margin:6px 0">Listen to the recording. For each statement, choose TRUE or FALSE, then press Check.</p>
+    <audio id="aud2" controls preload="metadata"></audio>
+    <div>Speed:<select class="speed" onchange="setRate('aud2',this.value)"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select></div>
+    <div id="ltfBox" style="margin-top:12px"></div>
+    <button class="btn grey" onclick="toggleLisTranscript(2)" id="btnTr2" disabled>📜 Show transcript (finish all statements first)</button>
+    <div class="transcript-box hidden" id="lisTr2" style="margin-top:10px"></div>
+  </div>
+  <button class="btn grey" onclick="go('scr-menu')">⬅ Back to menu</button>
+</div>
+
+<div class="screen" id="scr-writing"><div class="card"><h2>✍️ Writing — rewrite each sentence as instructed, then press Check.</h2><div id="writingBox"></div></div><button class="btn grey" onclick="go('scr-menu')">⬅ Back to menu</button></div>
+
+<div class="screen" id="scr-speaking">
+  <div class="card"><h2>🎤 Speaking — Part 1: Shadowing words</h2>
+    <p>Listen to each word, then press the microphone and say it. Score 80% or more to earn the point (10 points).</p>
+    <div id="shWordBox"></div>
+  </div>
+  <div class="card"><h2>🎤 Speaking — Part 2: Shadowing sentences</h2>
+    <p>Listen to each sentence, then press the microphone and repeat it. Score 80% or more to earn the point (5 points).</p>
+    <div id="shSentBox"></div>
+  </div>
+  <div class="card"><h2>🖼️ Speaking — Part 3: Picture description</h2>
+    <p>Look at each picture, read the guiding questions and the useful language, then press the microphone and describe the picture in English (5–7 sentences). Use the target words and the present continuous tense. Each picture is worth 3 points.</p>
+    <div id="picBox"></div>
+  </div>
+  <button class="btn grey" onclick="go('scr-menu')">⬅ Back to menu</button>
+</div>
+
+<div class="screen" id="scr-report">
+  <div class="card"><h2 style="text-align:center">📋 REPORT CARD</h2>
+    <p style="text-align:center" id="repName"></p>
+    <table id="repTable"></table>
+    <div class="total" id="repTotal"></div>
+    <p style="text-align:center">📸 Take a screenshot of this report card and send it to your teacher.</p>
+    <p style="text-align:center;margin-top:10px">Your recovery code (keep it to continue later):</p>
+    <textarea id="repCode" rows="2" readonly></textarea>
+  </div>
+  <button class="btn grey" onclick="go('scr-menu')">⬅ Back to menu</button>
+</div>
+
+<footer>✍️ Created by Mrs. Thanh Giang — Giáo viên tiếng Anh, Trường THPT Chuyên Thoại Ngọc Hầu, tỉnh An Giang</footer>
+</div>
+<script>
+var DATA = {"flashcards": [{"ex": "In our house, three generations live together happily.", "ipa": "/ˌdʒenəˈreɪʃn/", "vn": "thế hệ", "word": "generation"}, {"ex": "Teenagers need some privacy in their own rooms.", "ipa": "/ˈprɪvəsi/", "vn": "sự riêng tư", "word": "privacy"}, {"ex": "My phone battery is low; I need to charge it.", "ipa": "/ˈbætri/", "vn": "pin", "word": "battery"}, {"ex": "I love the lyrics of this song; they are so meaningful.", "ipa": "/ˈlɪrɪks/", "vn": "lời bài hát", "word": "lyrics"}, {"ex": "Our school choir will sing at the New Year concert.", "ipa": "/ˈkwaɪə(r)/", "vn": "dàn hợp xướng, đội hợp xướng", "word": "choir"}, {"ex": "The piano is my favourite musical instrument.", "ipa": "/ˈɪnstrəmənt/", "vn": "nhạc cụ; dụng cụ", "word": "instrument"}, {"ex": "She felt confident before her English presentation.", "ipa": "/ˈkɒnfɪdənt/", "vn": "tự tin", "word": "confident"}, {"ex": "Every household in the village received a free water filter.", "ipa": "/ˈhaʊshəʊld/", "vn": "hộ gia đình", "word": "household"}, {"ex": "The market is always crowded on Sunday mornings.", "ipa": "/ˈkraʊdɪd/", "vn": "đông đúc, chật người", "word": "crowded"}, {"ex": "A good teacher is always patient with slow learners.", "ipa": "/ˈpeɪʃnt/", "vn": "kiên nhẫn", "word": "patient"}, {"ex": "The music festival attracts thousands of visitors every year.", "ipa": "/ˈfestɪvl/", "vn": "lễ hội", "word": "festival"}, {"ex": "We were delighted to hear that our team had won.", "ipa": "/dɪˈlaɪtɪd/", "vn": "vui sướng, hài lòng", "word": "delighted"}], "grammar": [{"answer": 3, "explain": "'for over twenty years' + vẫn đang làm việc ở đó → hiện tại hoàn thành: has worked.", "options": ["works", "work", "worked long ago", "has worked"], "q": "My mother ______ as a nurse for over twenty years. She still works at the same hospital."}, {"answer": 1, "explain": "Cảnh báo về việc sắp xảy ra ngay → be going to burn.", "options": ["burn", "are going to burn", "burned", "burns"], "q": "Don't touch that kettle! You ______ yourself."}, {"answer": 2, "explain": "Bị động hiện tại đơn, chủ ngữ số nhiều (the letters): are delivered.", "options": ["deliver", "delivered", "are delivered", "is delivered"], "q": "The letters ______ by the postman every morning."}, {"answer": 0, "explain": "Hành động đang diễn ra trong quá khứ → quá khứ tiếp diễn: was explaining.", "options": ["was explaining", "explains", "has explained", "explain"], "q": "While the teacher ______ the new words, some students were chatting."}, {"answer": 3, "explain": "Chỉ mục đích (để cho không khí vào) → to-infinitive: to let.", "options": ["let", "letting", "lets", "to let"], "q": "He opened the window ______ some fresh air into the room."}, {"answer": 2, "explain": "look forward to + V-ing: hearing.", "options": ["hear", "to hear", "hearing", "heard"], "q": "I'm looking forward to ______ from you soon."}, {"answer": 1, "explain": "Vật (the news) gây ngạc nhiên → tính từ -ing: surprising.", "options": ["surprised", "surprising", "surprise", "surprisingly"], "q": "The news was so ______ that everyone in the office stopped working to listen."}, {"answer": 0, "explain": "Kế hoạch đã sắp xếp (đã đặt hội trường) → be going to organise.", "options": ["is going to organise", "organises yesterday", "organised next month", "has organise"], "q": "Our class ______ a charity fair next month. We have already booked the hall."}, {"answer": 2, "explain": "make + tân ngữ + động từ nguyên mẫu không 'to': made her son learn.", "options": ["to learn", "learning", "learn", "learned yesterday"], "q": "She made her son ______ the whole poem by heart."}, {"answer": 3, "explain": "Sau so sánh nhất 'the most interesting book' dùng hiện tại hoàn thành: have ever read.", "options": ["read", "reads", "reading", "have ever read"], "q": "This is the most interesting book I ______."}], "listening1": {"audio": "audio/part1.mp3", "formTitle": "Green Club — Registration Form", "gaps": [{"answers": ["Dang Thanh Phong", "Thanh Phong"], "explain": "Bạn nam giới thiệu: 'My name is Dang Thanh Phong.'", "label": "Full name:"}, {"answers": ["10A2", "10 A2"], "explain": "Phong học lớp 10A2.", "label": "Class:"}, {"answers": ["0987654321", "0987 654 321", "0987-654-321"], "explain": "Số điện thoại được đọc là 0987 654 321.", "label": "Phone number:"}, {"answers": ["planting trees", "plant trees", "planting"], "explain": "Phong chọn 'plant trees' vì thích làm việc ngoài trời.", "label": "Activity chosen:"}, {"answers": ["Friday", "every Friday", "Fridays", "Friday afternoon"], "explain": "Đội trồng cây gặp nhau 'every Friday afternoon'.", "label": "Club meets on:"}, {"answers": ["school garden", "the school garden", "in the school garden"], "explain": "Họ gặp nhau ở 'the school garden'.", "label": "Meeting place:"}], "script": "Ms Mai: Hello! Are you here to join the Green Club?\nPhong: Yes, I am. My name is Dang Thanh Phong, from class 10A2.\nMs Mai: Welcome, Phong. Can I have your phone number for the club's contact list?\nPhong: Yes, it's 0987 654 321.\nMs Mai: Thank you. This term we have three activities: planting trees, making posters about saving energy, and collecting old batteries. Which one interests you most?\nPhong: I'd love to plant trees. I really enjoy working outdoors.\nMs Mai: Good choice. The planting team meets every Friday afternoon in the school garden.\nPhong: Great, I'm free on Fridays. What should I bring?\nMs Mai: Just a hat and a pair of gloves. We provide the trees and the tools.\nPhong: Perfect. See you on Friday!", "title": "Joining the Green Club"}, "listening2": {"audio": "audio/part2.mp3", "items": [{"answer": true, "explain": "Bài nói: một bài hát yêu thích 'can reduce stress and improve your mood'.", "s": "Music can help students feel less stressed after a long day at school."}, {"answer": false, "explain": "Bài nói học nhạc cụ giúp học sinh có 'better memories' — trí nhớ TỐT hơn, không phải kém hơn.", "s": "Students who play a musical instrument usually have worse memories than others."}, {"answer": true, "explain": "Bài nói: tham gia ban nhạc hay dàn hợp xướng giúp học sinh học cách 'work as a team'.", "s": "Being in a band or a choir can teach students to work together."}, {"answer": false, "explain": "Bài nói giáo viên khuyên học sinh học bài trong im lặng, nghe nhạc vào giờ nghỉ.", "s": "Teachers advise students to listen to loud songs while doing homework."}, {"answer": false, "explain": "Bài nói rõ: âm nhạc 'does much more than' giải trí đơn thuần.", "s": "The speaker says music is only useful for entertainment."}, {"answer": true, "explain": "Kết bài: 'keep your study time quiet' và tận hưởng âm nhạc vào giờ nghỉ.", "s": "Students should enjoy music during their breaks rather than during study time."}], "script": "Good afternoon. Today I want to talk about the benefits of music for students. Many people think music is just entertainment, but research shows it does much more than that.\nFirst, listening to music can help you relax. After a long day at school, a favourite song can reduce stress and improve your mood.\nSecond, learning to play a musical instrument is good for your brain. Students who play an instrument often have better memories and can concentrate for longer than other students.\nThird, music brings people together. When students join a band or a choir, they learn to listen to each other, work as a team and perform confidently in front of an audience.\nHowever, music is not always good for studying. Listening to songs with loud lyrics while doing homework can make it harder to concentrate. Most teachers advise students to study in silence and enjoy music during their breaks.\nSo, use music wisely: let it relax you, train your brain and connect you with friends — but keep your study time quiet.", "title": "Music Makes Us Better"}, "pics": [{"img": "img/pic1.jpg", "model": "In the picture, a school band is rehearsing in a music room. A girl is singing into a microphone while a boy is playing the acoustic guitar next to her. Another student is playing the keyboard, and a girl is playing the violin beautifully. They look focused and happy. I think they are preparing for a school concert.", "questions": ["What is each student doing?", "What instruments can you see?", "Do you play any musical instrument?"], "structures": ["A girl is singing while a boy is …", "They are rehearsing for …", "In the picture, I can see …"], "targets": ["singing", "microphone", "guitar", "keyboard", "violin", "playing", "rehearsing", "music", "students", "drums"], "title": "A school band rehearsal", "words": ["rehearse", "sing into a microphone", "acoustic guitar", "keyboard", "violin", "music room"]}, {"img": "img/pic2.jpg", "model": "In the picture, some students are working in a modern science laboratory. One boy is flying a small drone with a remote control while his teacher is pointing at a 3D printer. The printer is printing a small white model, and a robot arm is standing on the table. The students look excited. In my opinion, the 3D printer is the most interesting invention because it can turn ideas into real objects.", "questions": ["What modern inventions can you see?", "What are the students doing?", "Which invention do you find most interesting? Why?"], "structures": ["A student is flying …", "The 3D printer is …", "In my opinion, … is the most interesting because …"], "targets": ["printer", "drone", "robot", "flying", "printing", "model", "students", "teacher", "laboratory", "controlling"], "title": "Students and modern inventions", "words": ["3D printer", "drone", "robot arm", "control", "print a model", "science laboratory"]}], "reading": {"passage": "In many Vietnamese families, three generations live together under one roof: grandparents, parents and children. The Nguyen family in Can Tho is one example. Their small house is home to seven people, and although it is sometimes crowded, nobody wants to move out.\nEach person in the family has a role. Grandfather, who is seventy-five, gets up early to water the plants and feed the chickens. Grandmother prepares breakfast and tells the children stories about the past. The parents both work full-time, but they still cook dinner together at the weekend. The children — aged nine and fourteen — wash the dishes, sweep the floor and help their grandparents with their phones and tablets.\nOn Sundays, the whole family has lunch together, and the small dining table is full of dishes cooked by three different cooks.\nLiving together is not always easy. The teenagers sometimes want more privacy, and the grandparents sometimes find the house too noisy. However, the family has one simple rule: every problem is discussed at dinner, calmly and honestly.\nAccording to Mrs Nguyen, the mother, the greatest benefit is that the children learn to care for others. 'My son knows how to look after his grandfather, and my daughter has learnt patience from her grandmother,' she says. 'Money can buy a bigger house, but it cannot buy these lessons.'\nNeighbours often say that the sounds of children laughing and grandparents telling stories make the whole street feel warmer.\nMany young families today move into small apartments in the city. The Nguyens understand this choice, but for them, a house full of voices is a house full of happiness.", "qs": [{"answer": 2, "explain": "Bài đọc nêu những lợi ích của việc ba thế hệ sống chung dưới một mái nhà.", "options": ["Why young families should live in apartments", "The problems of living in a very small house", "The benefits of three generations living together", "How to cook dinner for seven people"], "q": "What does the passage mainly discuss?"}, {"answer": 0, "explain": "Đoạn 2: 'Grandmother prepares breakfast' mỗi sáng.", "options": ["The grandmother", "The mother", "The father", "The fourteen-year-old daughter"], "q": "Who prepares breakfast in the Nguyen family?"}, {"answer": 3, "explain": "Đoạn 3: mọi vấn đề 'is discussed at dinner, calmly and honestly'.", "options": ["By moving to a bigger house", "By asking the grandparents to leave", "By avoiding difficult topics", "By discussing them calmly at dinner"], "q": "How does the Nguyen family solve its problems?"}, {"answer": 1, "explain": "privacy = sự riêng tư, được ở một mình mà không bị làm phiền.", "options": ["free time", "being alone and undisturbed", "good health", "family happiness"], "q": "The word 'privacy' in paragraph 3 is closest in meaning to ______."}, {"answer": 0, "explain": "Đoạn 4: lợi ích lớn nhất là trẻ học được cách 'care for others' — quan tâm, chăm sóc người khác.", "options": ["care for other people", "earn a lot of money", "use modern technology", "cook dinner well"], "q": "According to Mrs Nguyen, living together teaches children to ______."}, {"answer": 2, "explain": "Suy luận: gia đình không muốn dọn ra dù nhà chật, và kết bài 'a house full of voices is a house full of happiness' → họ coi trọng sự gắn kết hơn không gian.", "options": ["They are planning to move out soon.", "They want to sell their house.", "They value family closeness more than space.", "They never have any disagreements."], "q": "What can be inferred about the Nguyen family?"}], "title": "Three Generations Under One Roof"}, "shadowSents": ["Three generations in my family live happily under one roof.", "Playing a musical instrument helps students improve their memory.", "The choir will perform a beautiful song at the school festival.", "We should save the battery of this device for emergencies.", "Be patient and confident when you speak in front of a crowd."], "shadowWords": [{"ipa": "/ˌdʒenəˈreɪʃn/", "vn": "thế hệ", "word": "generation"}, {"ipa": "/ˈprɪvəsi/", "vn": "sự riêng tư", "word": "privacy"}, {"ipa": "/ˈbætri/", "vn": "pin", "word": "battery"}, {"ipa": "/ˈlɪrɪks/", "vn": "lời bài hát", "word": "lyrics"}, {"ipa": "/ˈkwaɪə(r)/", "vn": "dàn hợp xướng", "word": "choir"}, {"ipa": "/ˈɪnstrəmənt/", "vn": "nhạc cụ", "word": "instrument"}, {"ipa": "/ˈkɒnfɪdənt/", "vn": "tự tin", "word": "confident"}, {"ipa": "/ˈhaʊshəʊld/", "vn": "hộ gia đình", "word": "household"}, {"ipa": "/ˈkraʊdɪd/", "vn": "đông đúc", "word": "crowded"}, {"ipa": "/ˈpeɪʃnt/", "vn": "kiên nhẫn", "word": "patient"}], "vocab": [{"answer": 1, "explain": "tell stories = kể chuyện (collocation cố định: tell a story).", "options": ["say", "tell", "speak", "talk"], "q": "Grandparents often ______ stories about their childhood to their grandchildren."}, {"answer": 3, "explain": "detect = phát hiện; máy giặt cảm biến độ bẩn của quần áo.", "options": ["invent", "perform", "repair", "detect"], "q": "This smart washing machine can ______ how dirty the clothes are and choose the right programme."}, {"answer": 0, "explain": "strengthen family relationships = củng cố, làm bền chặt quan hệ gia đình.", "options": ["strengthen", "weaken", "destroy", "break"], "q": "Doing housework together can ______ family relationships."}, {"answer": 2, "explain": "generous (hào phóng) trái nghĩa với selfish (ích kỷ).", "options": ["kind", "helpful", "selfish", "honest"], "q": "Which word is OPPOSITE in meaning to 'generous'?"}, {"answer": 1, "explain": "applause = tràng pháo tay của khán giả.", "options": ["performance", "applause", "rehearsal", "audition"], "q": "The singer received a long round of ______ from the audience at the end of the song."}, {"answer": 0, "explain": "donate clothes and books to children = quyên tặng quần áo và sách cho trẻ em.", "options": ["donate", "borrow", "sell", "buy"], "q": "If you want to help, you can ______ clothes and books to children in need."}, {"answer": 3, "explain": "electricity = điện (danh từ không đếm được sau 'a lot of').", "options": ["electrics", "electric", "electrical", "electricity"], "q": "Air conditioners use a lot of ______ in the summer."}, {"answer": 2, "explain": "deliver food to families = mang/chuyển thực phẩm đến cho các gia đình.", "options": ["participating", "uploading", "delivering", "adopting"], "q": "The volunteers are ______ food to families in the flooded area."}, {"answer": 0, "explain": "Sau 'the most' cần tính từ: talented (tài năng nhất).", "options": ["talented", "talent", "talents", "talentless"], "q": "She is the most ______ member of the band; she can play four instruments."}, {"answer": 1, "explain": "turn up the volume = vặn to âm lượng (turn down là vặn nhỏ).", "options": ["turn off", "turn up", "turn into", "turn down"], "q": "Please ______ the volume; I can't hear the music."}], "writing": [{"answers": ["The letters are delivered by the postman every morning."], "explain": "Bị động hiện tại đơn: are delivered; chủ ngữ số nhiều 'the letters'.", "model": "The letters are delivered by the postman every morning.", "q": "The postman delivers the letters every morning. (rewrite in the passive voice)"}, {"answers": ["I have had this phone for two years."], "explain": "buy → have trong hiện tại hoàn thành: have had ... for two years.", "model": "I have had this phone for two years.", "q": "I bought this phone two years ago. (rewrite with the present perfect)"}, {"answers": ["While she was doing the housework, her husband came home.", "Her husband came home while she was doing the housework."], "explain": "while + quá khứ tiếp diễn (việc đang diễn ra) + quá khứ đơn (việc cắt ngang).", "model": "While she was doing the housework, her husband came home.", "q": "She was doing the housework. At that moment, her husband came home. (combine with 'while')"}, {"answers": ["Tom enjoys learning to play the drums."], "explain": "be interested in + V-ing = enjoy + V-ing: enjoys learning.", "model": "Tom enjoys learning to play the drums.", "q": "Tom is interested in learning to play the drums. (rewrite with 'enjoy')"}, {"answers": ["Our parents don't let us stay out after 10 p.m.", "Our parents do not let us stay out after 10 p.m."], "explain": "let + tân ngữ + động từ nguyên mẫu không 'to': don't let us stay.", "model": "Our parents don't let us stay out after 10 p.m.", "q": "Our parents don't allow us to stay out after 10 p.m. (rewrite with 'let')"}]};
+var PREFIX = "ON15D-";
+var MAXS = {vocab:10, grammar:10, reading:6, lform:6, ltf:6, writing:10, shadow:15, pic:6};
+var TOTAL = 69;
+var S = {name:"", scores:{vocab:null,grammar:null,reading:null,lform:null,ltf:null,writing:null,shadow:null,pic:null}, sel:{}, checked:{}, wchecked:{}, lfChecked:{}, shadowBest:{}, picBest:{}, picAttempt:{}};
+function $(id){return document.getElementById(id)}
+function go(id){document.querySelectorAll('.screen').forEach(function(e){e.classList.remove('on')});$(id).classList.add('on');window.scrollTo(0,0);if(id==='scr-menu')refreshMenu();if(id==='scr-report')renderReport()}
+function startGame(){var n=$('stuName').value.trim();if(!n){alert('Please enter your name first!');return}S.name=n;go('scr-menu')}
+function refreshMenu(){
+  $('menuInfo').textContent = '👋 ' + S.name + ' — Total so far: ' + totalScore() + ' / ' + TOTAL;
+  function put(id,val,max){$(id).textContent = (val===null||val===undefined)?'':('✔ ' + val + ' / ' + max)}
+  put('m-vocab',S.scores.vocab,10); put('m-grammar',S.scores.grammar,10); put('m-reading',S.scores.reading,6); put('m-writing',S.scores.writing,10);
+  var lisDone = (S.scores.lform!==null||S.scores.ltf!==null);
+  $('m-listening').textContent = lisDone ? ('✔ ' + ((S.scores.lform||0)+(S.scores.ltf||0)) + ' / 12') : '';
+  var spDone = (S.scores.shadow!==null||S.scores.pic!==null);
+  $('m-speaking').textContent = spDone ? ('✔ Shadowing ' + (S.scores.shadow||0) + ' / 15 · Picture ' + (S.scores.pic||0) + ' / 6') : '';
+}
+function totalScore(){var t=0;['vocab','grammar','reading','lform','ltf','writing','shadow','pic'].forEach(function(k){if(S.scores[k])t+=S.scores[k]});return t}
+/* ---------- TTS ---------- */
+function pickVoice(){var vs=speechSynthesis.getVoices();for(var i=0;i<vs.length;i++){if(/en[-_]GB/i.test(vs[i].lang)&&/female|zira|sonia|libby/i.test(vs[i].name))return vs[i]}for(var i=0;i<vs.length;i++){if(/en[-_]GB/i.test(vs[i].lang))return vs[i]}for(var i=0;i<vs.length;i++){if(/^en/i.test(vs[i].lang))return vs[i]}return null}
+function speakText(t){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';var v=pickVoice();if(v)u.voice=v;u.rate=0.95;speechSynthesis.speak(u)}
+function stopSpeak(){speechSynthesis.cancel()}
+if('speechSynthesis' in window){speechSynthesis.getVoices()}
+/* ---------- Flashcards ---------- */
+var fcI=0, fcBack=false;
+function fcRender(){
+  var c=DATA.flashcards[fcI], box=$('fcBox');
+  if(!fcBack){box.innerHTML='<div class="img">🃏</div><div class="word">'+c.word+'</div><p style="color:#64748b">Tap Flip to see the meaning</p>'}
+  else{box.innerHTML='<div class="word">'+c.word+'</div><div class="ipa">'+c.ipa+'</div><br><span class="pill">'+c.vn+'</span><p style="font-size:1.1rem;margin-top:8px">'+c.ex+'</p>'}
+  $('fcCount').textContent='Card '+(fcI+1)+' / '+DATA.flashcards.length;
+}
+function fcFlip(){fcBack=!fcBack;fcRender()}
+function fcMove(d){fcI=(fcI+d+DATA.flashcards.length)%DATA.flashcards.length;fcBack=false;fcRender()}
+/* ---------- MCQ (vocab / grammar / reading) ---------- */
+function renderMCQ(boxId, items, key){
+  var box=$(boxId); box.innerHTML='';
+  items.forEach(function(it,qi){
+    var div=document.createElement('div'); div.className='q';
+    var h='<div class="stem">'+(qi+1)+'. '+it.q+'</div><div class="opts">';
+    it.options.forEach(function(op,oi){h+='<button type="button" class="opt" id="'+key+'-'+qi+'-'+oi+'" onclick="selOpt(\''+key+'\','+qi+','+oi+')">'+'ABCD'[oi]+'. '+op+'</button>'});
+    h+='</div><button class="btn" style="margin-top:8px" onclick="checkMCQ(\''+key+'\','+qi+')">Check</button><div class="fb" id="'+key+'-fb-'+qi+'"></div>';
+    div.innerHTML=h; box.appendChild(div);
+  });
+}
+function selOpt(key,qi,oi){if(S.checked[key+'-'+qi])return;S.sel[key+'-'+qi]=oi;var it=getItems(key)[qi];it.options.forEach(function(_,j){var b=$(key+'-'+qi+'-'+j);if(b)b.classList.toggle('sel',j===oi)})}
+function getItems(key){return key==='vocab'?DATA.vocab:key==='grammar'?DATA.grammar:DATA.reading.qs}
+function checkMCQ(key,qi){
+  var id=key+'-'+qi; if(S.checked[id])return;
+  var sel=S.sel[id]; var fb=$(key+'-fb-'+qi);
+  if(sel===undefined){fb.className='fb show';fb.innerHTML='⚠️ Choose an answer first!';return}
+  S.checked[id]=true;
+  var it=getItems(key)[qi]; var right=sel===it.answer;
+  it.options.forEach(function(_,j){var b=$(key+'-'+qi+'-'+j);if(!b)return;b.classList.remove('sel');if(j===it.answer)b.classList.add('right');else if(j===sel)b.classList.add('wrong')});
+  fb.className='fb show'; fb.innerHTML=(right?'✅ <b>Correct!</b>':'❌ <b>Not correct.</b> The correct answer is <b>'+'ABCD'[it.answer]+'</b>.')+' <span class="ex">'+it.explain+'</span>';
+  recountMCQ(key);
+}
+function recountMCQ(key){
+  var items=getItems(key), sc=0;
+  items.forEach(function(it,qi){if(S.checked[key+'-'+qi]&&S.sel[key+'-'+qi]===it.answer)sc++});
+  S.scores[key]=sc;
+}
+/* ---------- Listening ---------- */
+function setRate(id,v){var a=$(id);if(a)a.playbackRate=parseFloat(v)}
+function normText(s){return (s||'').toLowerCase().replace(/[.,!?;:'"]/g,'').replace(/\s+/g,' ').trim()}
+function renderLForm(){
+  var box=$('lformBox'); box.innerHTML='';
+  DATA.listening1.gaps.forEach(function(g,qi){
+    var div=document.createElement('div'); div.className='formrow';
+    div.innerHTML='<label>'+(qi+1)+'. '+g.label+'</label><input type="text" id="lf-in-'+qi+'" placeholder="Type what you hear..."><button class="btn" onclick="checkLForm('+qi+')">Check</button><div class="fb" id="lf-fb-'+qi+'" style="flex-basis:100%"></div>';
+    box.appendChild(div);
+  });
+}
+function checkLForm(qi){
+  if(S.lfChecked[qi])return;
+  var val=normText($('lf-in-'+qi).value); var fb=$('lf-fb-'+qi);
+  if(!val){fb.className='fb show';fb.innerHTML='⚠️ Type your answer first!';return}
+  S.lfChecked[qi]=true;
+  var g=DATA.listening1.gaps[qi]; var ok=g.answers.some(function(a){return normText(a)===val});
+  fb.className='fb show';
+  fb.innerHTML=(ok?'✅ <b>Correct!</b>':'❌ <b>Not correct.</b> The answer is: <b>'+g.answers[0]+'</b>')+' <span class="ex">'+g.explain+'</span>';
+  var sc=0; DATA.listening1.gaps.forEach(function(gg,j){if(S.lfChecked[j]&&gg.answers.some(function(a){return normText(a)===normText($('lf-in-'+j).value)}))sc++});
+  S.scores.lform=sc;
+  if(DATA.listening1.gaps.every(function(_,j){return S.lfChecked[j]})){var b=$('btnTr1');b.disabled=false;b.textContent='📜 Show transcript'}
+}
+function renderLTF(){
+  var box=$('ltfBox'); box.innerHTML='';
+  DATA.listening2.items.forEach(function(it,qi){
+    var div=document.createElement('div'); div.className='q';
+    div.innerHTML='<div class="stem">'+(qi+1)+'. '+it.s+'</div><div class="opts">'
+      +'<button type="button" class="opt" id="ltf-'+qi+'-1" onclick="selTF('+qi+',1)">TRUE</button>'
+      +'<button type="button" class="opt" id="ltf-'+qi+'-0" onclick="selTF('+qi+',0)">FALSE</button></div>'
+      +'<button class="btn" style="margin-top:8px" onclick="checkTF('+qi+')">Check</button><div class="fb" id="ltf-fb-'+qi+'"></div>';
+    box.appendChild(div);
+  });
+}
+function selTF(qi,v){if(S.checked['ltf-'+qi])return;S.sel['ltf-'+qi]=v;[0,1].forEach(function(j){var b=$('ltf-'+qi+'-'+j);if(b)b.classList.toggle('sel',j===v)})}
+function checkTF(qi){
+  var id='ltf-'+qi; if(S.checked[id])return;
+  var sel=S.sel[id]; var fb=$('ltf-fb-'+qi);
+  if(sel===undefined){fb.className='fb show';fb.innerHTML='⚠️ Choose TRUE or FALSE first!';return}
+  S.checked[id]=true;
+  var it=DATA.listening2.items[qi]; var right=(sel===1)===it.answer;
+  [0,1].forEach(function(j){var b=$('ltf-'+qi+'-'+j);if(!b)return;b.classList.remove('sel');if((j===1)===it.answer)b.classList.add('right');else if(j===sel)b.classList.add('wrong')});
+  fb.className='fb show'; fb.innerHTML=(right?'✅ <b>Correct!</b>':'❌ <b>Not correct.</b> The statement is <b>'+(it.answer?'TRUE':'FALSE')+'</b>.')+' <span class="ex">'+it.explain+'</span>';
+  var sc=0; DATA.listening2.items.forEach(function(x,j){if(S.checked['ltf-'+j]&&(S.sel['ltf-'+j]===1)===x.answer)sc++});
+  S.scores.ltf=sc;
+  if(DATA.listening2.items.every(function(_,j){return S.checked['ltf-'+j]})){var b=$('btnTr2');b.disabled=false;b.textContent='📜 Show transcript'}
+}
+function toggleLisTranscript(n){var t=$('lisTr'+n);t.classList.toggle('hidden');if(!t.classList.contains('hidden'))t.textContent=(n===1?DATA.listening1.script:DATA.listening2.script)}
+</script>
+<script>
+/* ---------- Writing ---------- */
+function renderWriting(){
+  var box=$('writingBox'); box.innerHTML='';
+  DATA.writing.forEach(function(it,qi){
+    var div=document.createElement('div'); div.className='q';
+    div.innerHTML='<div class="stem">'+(qi+1)+'. '+it.q+'</div><input type="text" id="w-in-'+qi+'" placeholder="Type your sentence here..."><button class="btn" onclick="checkWriting('+qi+')">Check</button> <button class="btn grey" onclick="toggleModel(\'w\','+qi+')">Show Model</button><div class="fb" id="w-fb-'+qi+'"></div><div class="fb" id="w-model-'+qi+'">💡 <b>Model:</b> '+it.model+'</div>';
+    box.appendChild(div);
+  });
+}
+function toggleModel(kind,qi){var m=$(kind+'-model-'+qi);if(m)m.classList.toggle('show')}
+function checkWriting(qi){
+  if(S.wchecked[qi])return;
+  var val=normText($('w-in-'+qi).value); var fb=$('w-fb-'+qi);
+  if(!val){fb.className='fb show';fb.innerHTML='⚠️ Type your sentence first!';return}
+  S.wchecked[qi]=true;
+  var it=DATA.writing[qi]; var ok=it.answers.some(function(a){return normText(a)===val});
+  fb.className='fb show';
+  fb.innerHTML=(ok?'✅ <b>Correct! +2 points</b>':'❌ <b>Not quite.</b> Compare with the model below.')+' <span class="ex">'+it.explain+'</span>';
+  $('w-model-'+qi).classList.add('show');
+  var sc=0; DATA.writing.forEach(function(w,j){if(S.wchecked[j]&&w.answers.some(function(a){return normText(a)===normText($('w-in-'+j).value)}))sc+=2});
+  S.scores.writing=sc;
+}
+/* ---------- Speech Recognition ---------- */
+var SR_OK = !!(window.SpeechRecognition||window.webkitSpeechRecognition);
+function normWords(s){return s.toLowerCase().replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(Boolean)}
+function matchPct(target, said){
+  var t=normWords(target), s=normWords(said); if(!t.length)return 0;
+  var pool={}; s.forEach(function(w){pool[w]=(pool[w]||0)+1});
+  var hit=0; t.forEach(function(w){if(pool[w]>0){hit++;pool[w]--}});
+  return Math.round(hit/t.length*100);
+}
+function startSR(onResult, btn){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){alert('Speech recognition is not supported in this browser. Please use Google Chrome — you can still do all the other sections.');return}
+  var rec=new SR(); rec.lang='en-GB'; rec.interimResults=false; rec.maxAlternatives=1;
+  var oldLabel=btn.textContent;
+  btn.classList.add('mic-on'); btn.textContent='🎙️ Listening... speak now!';
+  rec.onresult=function(e){var txt=e.results[0][0].transcript;onResult(txt)};
+  rec.onend=function(){btn.classList.remove('mic-on');btn.textContent='🎤 Try again'};
+  rec.onerror=function(){btn.classList.remove('mic-on');btn.textContent='🎤 Try again';alert('The microphone could not hear you clearly. Please try again in a quiet place.')};
+  try{rec.start()}catch(err){btn.classList.remove('mic-on');btn.textContent=oldLabel}
+}
+function srNote(){return SR_OK?'':'<p style="color:#b45309;background:#fef3c7;border-radius:10px;padding:10px;margin-bottom:10px">⚠️ Your browser does not support voice recognition. Please open this page in <b>Google Chrome</b> to do the speaking tasks — all the other sections still work normally.</p>'}
+/* ---------- Speaking: shadowing ---------- */
+function renderShadow(){
+  var wb=$('shWordBox'); wb.innerHTML=srNote();
+  DATA.shadowWords.forEach(function(w,qi){
+    var div=document.createElement('div'); div.className='q';
+    div.innerHTML='<div class="stem" style="font-size:1.5rem;color:#0369a1">'+(qi+1)+'. '+w.word+' <span style="font-size:1.05rem;color:#7c3aed">'+w.ipa+'</span></div>'
+      +'<span class="pill">'+w.vn+'</span><br>'
+      +'<button class="btn" onclick="speakText(DATA.shadowWords['+qi+'].word)">🔊 Listen</button> '
+      +'<button class="btn purple" id="shw-mic-'+qi+'" onclick="doShadowItem(\'w\','+qi+',this)">🎤 Say this word</button>'
+      +'<div class="fb" id="shw-fb-'+qi+'"></div>';
+    wb.appendChild(div);
+  });
+  var sb=$('shSentBox'); sb.innerHTML='';
+  DATA.shadowSents.forEach(function(sent,qi){
+    var div=document.createElement('div'); div.className='q';
+    div.innerHTML='<div class="stem">'+(qi+1)+'. “'+sent+'”</div>'
+      +'<button class="btn" onclick="speakText(DATA.shadowSents['+qi+'])">🔊 Listen</button> '
+      +'<button class="btn purple" id="shs-mic-'+qi+'" onclick="doShadowItem(\'s\','+qi+',this)">🎤 Read this sentence</button>'
+      +'<div class="fb" id="shs-fb-'+qi+'"></div>';
+    sb.appendChild(div);
+  });
+}
+function doShadowItem(kind,qi,btn){
+  var target = kind==='w' ? DATA.shadowWords[qi].word : DATA.shadowSents[qi];
+  var key = kind+qi;
+  startSR(function(txt){
+    var pct=matchPct(target,txt); var fb=$('sh'+kind+'-fb-'+qi); fb.className='fb show';
+    var best=S.shadowBest[key]||0; if(pct>best)S.shadowBest[key]=pct;
+    fb.innerHTML='🗣️ You said: “'+txt+'”<br><b>Score: '+pct+'%</b> '+(pct>=80?'✅ +1 point! Great pronunciation!':(pct>=50?'— Good try! Listen again and repeat slowly.':'— Listen carefully and try once more.'));
+    var sc=0; Object.keys(S.shadowBest).forEach(function(k){if(S.shadowBest[k]>=80)sc++});
+    S.scores.shadow=sc;
+  },btn);
+}
+/* ---------- Speaking: picture description ---------- */
+function renderPics(){
+  var box=$('picBox'); box.innerHTML=srNote();
+  DATA.pics.forEach(function(p,qi){
+    var div=document.createElement('div'); div.className='q';
+    var qs=''; p.questions.forEach(function(q){qs+='<li>'+q+'</li>'});
+    var words=''; p.words.forEach(function(w){words+='<span class="pill">'+w+'</span>'});
+    var structs=''; p.structures.forEach(function(s){structs+='<div>• '+s+'</div>'});
+    div.innerHTML='<div class="stem">Picture '+(qi+1)+': '+p.title+'</div>'
+      +'<img class="picimg" src="'+p.img+'" alt="'+p.title+'">'
+      +'<div style="margin-top:10px"><b>Guiding questions:</b><ul style="margin-left:22px;line-height:1.55">'+qs+'</ul></div>'
+      +'<div class="useful"><b>💡 Useful language:</b><div style="margin:6px 0">'+words+'</div>'+structs+'</div>'
+      +'<button class="btn purple" id="pic-mic-'+qi+'" onclick="doPic('+qi+',this)">🎤 Describe the picture</button> '
+      +'<button class="btn grey" id="pic-model-btn-'+qi+'" onclick="toggleModel(\'pic\','+qi+')" disabled>Show Model (answer by voice first)</button>'
+      +'<div class="fb" id="pic-fb-'+qi+'"></div><div class="fb" id="pic-model-'+qi+'">💡 <b>Model:</b> '+p.model+'</div>';
+    box.appendChild(div);
+  });
+}
+function doPic(qi,btn){
+  startSR(function(txt){
+    S.picAttempt[qi]=true;
+    var mb=$('pic-model-btn-'+qi); if(mb){mb.disabled=false;mb.textContent='Show Model'}
+    var low=' '+txt.toLowerCase()+' ';
+    var p=DATA.pics[qi];
+    var found=p.targets.filter(function(t){return low.indexOf(' '+t.toLowerCase())>=0||low.indexOf(t.toLowerCase()+' ')>=0||low.indexOf(t.toLowerCase())>=0});
+    var structOK=/\b(am|is|are)\s+[a-z]+ing\b/.test(txt.toLowerCase())||/['’]s\s+[a-z]+ing\b/.test(txt.toLowerCase());
+    var wordPts = found.length>=4?2:(found.length>=2?1:0);
+    var pts = wordPts + (structOK?1:0);
+    var best=S.picBest[qi]||0; if(pts>best)S.picBest[qi]=pts;
+    var fb=$('pic-fb-'+qi); fb.className='fb show';
+    fb.innerHTML='<div class="said">🗣️ You said: “'+txt+'”</div>'
+      +'Target words used: <b>'+found.length+' / '+p.targets.length+'</b>'+(found.length?' ('+found.join(', ')+')':'')
+      +'<br>Present continuous: <b>'+(structOK?'✅ used':'❌ not used yet — describe what people ARE DOING')+'</b>'
+      +'<br><b>Score: '+S.picBest[qi]+' / 3 points</b> '+(S.picBest[qi]===3?'✅ Excellent description!':'— Try again with more target words for a higher score.');
+    var sc=0; DATA.pics.forEach(function(_,j){sc+=(S.picBest[j]||0)});
+    S.scores.pic=sc;
+  },btn);
+}
+/* ---------- Report & recovery ---------- */
+function renderReport(){
+  $('repName').innerHTML='Student: <b>'+(S.name||'—')+'</b>';
+  var vg = (S.scores.vocab===null&&S.scores.grammar===null)?null:((S.scores.vocab||0)+(S.scores.grammar||0));
+  var rows=[['📚 Vocabulary & Grammar',vg,20],['📖 Reading',S.scores.reading,6],['🎧 Listening — Form completion',S.scores.lform,6],['🎧 Listening — True / False',S.scores.ltf,6],['✍️ Writing',S.scores.writing,10],['🎤 Speaking — Shadowing',S.scores.shadow,15],['🖼️ Speaking — Picture description',S.scores.pic,6]];
+  var h=''; rows.forEach(function(r){h+='<tr><td>'+r[0]+'</td><td style="text-align:right;font-weight:700">'+(r[1]===null||r[1]===undefined?'—':r[1])+' / '+r[2]+'</td></tr>'});
+  $('repTable').innerHTML=h;
+  $('repTotal').textContent='TOTAL: '+totalScore()+' / '+TOTAL;
+  var payload={n:S.name,s:S.scores};
+  $('repCode').value=PREFIX+btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+}
+function restore(){
+  var code=$('restoreCode').value.trim();
+  if(code.indexOf(PREFIX)!==0){alert('This code does not belong to this version. Check the code and try again.');return}
+  try{
+    var payload=JSON.parse(decodeURIComponent(escape(atob(code.slice(PREFIX.length)))));
+    S.name=payload.n||''; S.scores=payload.s||S.scores;
+    alert('Progress restored for '+S.name+'. Sections you finished keep their scores — open each section to review, or continue with the unfinished ones.');
+    go('scr-menu');
+  }catch(e){alert('The code is not valid. Please check and try again.')}
+}
+/* ---------- Init ---------- */
+$('readTitle').textContent='📖 Reading — '+DATA.reading.title;
+$('readPassage').textContent=DATA.reading.passage;
+$('lis1Title').textContent='🎧 Listening — Part 1: '+DATA.listening1.title;
+$('lis2Title').textContent='🎧 Listening — Part 2: '+DATA.listening2.title;
+$('formTitle').textContent='📝 '+DATA.listening1.formTitle;
+$('aud1').src=DATA.listening1.audio;
+$('aud2').src=DATA.listening2.audio;
+renderMCQ('vocabBox',DATA.vocab,'vocab');
+renderMCQ('grammarBox',DATA.grammar,'grammar');
+renderMCQ('readingBox',DATA.reading.qs,'reading');
+renderLForm(); renderLTF(); renderWriting(); renderShadow(); renderPics(); fcRender();
+</script>
+</body>
+</html>
